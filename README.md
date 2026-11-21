@@ -101,6 +101,7 @@ los archivos nuevos sin reemplazar los ajustes locales.
 | Clic sobre volumen | Silenciar o restaurar la salida de audio |
 | Clic derecho sobre volumen | Abrir Pavucontrol |
 | Clic sobre  | Consultar actualizaciones del repositorio y confirmar su instalación segura |
+| Clic sobre  | Abrir el menú de energía y sesión (cerrar sesión, reiniciar o apagar con confirmación) |
 | Clic sobre Ethernet o Wi-Fi | Abrir el selector de conexiones |
 | Clic sobre Bluetooth | Buscar y vincular dispositivos, conectar, desconectar u olvidarlos, y encender o apagar el adaptador |
 | Clic sobre la pantalla | Elegir una resolución disponible; confirmar en 15 segundos o volver a la anterior |
@@ -143,6 +144,10 @@ bloquear la pantalla.
   segundos; el dispositivo debe estar en modo vinculación. Al elegirlo se
   vincula, se marca como confiable y se conecta. Usa `bluetoothctl` (paquete
   `bluez`); el audio requiere `libspa-0.2-bluetooth`.
+- **Energía y sesión:** botón **** rojo junto al candado. Abre un menú de
+  Rofi con “Cerrar sesión” (`i3-msg exit`), “Reiniciar” (`systemctl reboot`) y
+  “Apagar” (`systemctl poweroff`). Cada opción pide confirmación con “Cancelar”
+  seleccionado por defecto para evitar activaciones accidentales.
 - **Barra compacta:** márgenes de 4 px, escritorios con padding reducido y
   red indicada mediante iconos (verde conectada, gris desconectada). Fecha
   centrada, sin reducir la fuente. Diseño comprobado visualmente en la
