@@ -1,0 +1,157 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 38,
+  "spacing": 8,
+  "modules-left": [
+    "custom/launcher",
+    "sway/workspaces",
+    "sway/mode",
+    "custom/pomodoro"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "cpu",
+    "memory",
+    "network#ethernet",
+    "network#wifi",
+    "custom/display",
+    "custom/brightness",
+    "custom/bluetooth",
+    "pulseaudio",
+    "custom/microphone",
+    "custom/battery",
+    "custom/updates",
+    "custom/settings",
+    "custom/lock",
+    "custom/power",
+    "tray"
+  ],
+  "custom/launcher": {
+    "format": "",
+    "tooltip-format": "Aplicaciones (clic izquierdo) · Ventanas (clic derecho)",
+    "on-click": "rofi -show drun",
+    "on-click-right": "rofi -show window"
+  },
+  "sway/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": false,
+    "format": "{name}"
+  },
+  "sway/mode": {
+    "format": "{}"
+  },
+  "custom/pomodoro": {
+    "exec": "python3 $HOME/.config/waybar/modules.py pomodoro",
+    "interval": 1,
+    "return-type": "json",
+    "tooltip": false,
+    "on-click": "python3 $HOME/.config/polybar/pomodoro.py toggle",
+    "on-click-right": "python3 $HOME/.config/polybar/pomodoro.py menu"
+  },
+  "clock": {
+    "locale": "es_AR.UTF-8",
+    "interval": 1,
+    "format": "{:%a %d %b  ·  %H:%M}",
+    "format-alt": "{:%Y-%m-%d  ·  %H:%M:%S}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+  "cpu": {
+    "interval": 3,
+    "format": "<span foreground='#8aadf4'></span> {usage:2}%",
+    "tooltip": true
+  },
+  "memory": {
+    "interval": 3,
+    "format": "<span foreground='#8aadf4'>RAM</span> {percentage:2}%",
+    "tooltip-format": "{used:0.1f}G / {total:0.1f}G"
+  },
+  "network#ethernet": {
+    "interface": "e*",
+    "interval": 3,
+    "format-ethernet": "<span foreground='#a6da95'></span>",
+    "format-linked": "<span foreground='#8087a2'></span>",
+    "format-disconnected": "<span foreground='#8087a2'></span>",
+    "format-wifi": "",
+    "tooltip-format-ethernet": "{ifname}: {ipaddr}",
+    "tooltip-format-disconnected": "Ethernet desconectado",
+    "on-click": "alacritty -e nmtui connect"
+  },
+  "network#wifi": {
+    "interface": "wl*",
+    "interval": 3,
+    "format-wifi": "<span foreground='#a6da95'></span>",
+    "format-disconnected": "<span foreground='#8087a2'></span>",
+    "format-ethernet": "",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+    "tooltip-format-disconnected": "Wi-Fi desconectado",
+    "on-click": "alacritty -e nmtui connect"
+  },
+  "custom/display": {
+    "format": "",
+    "tooltip-format": "Resolución de pantalla",
+    "on-click": "python3 $HOME/.config/waybar/display.py"
+  },
+  "custom/brightness": {
+    "exec": "python3 $HOME/.config/waybar/brightness.py show",
+    "interval": 1,
+    "return-type": "json",
+    "tooltip-format": "Brillo (rueda: ±5 %, clic: 100 %)",
+    "on-scroll-up": "python3 $HOME/.config/waybar/brightness.py up",
+    "on-scroll-down": "python3 $HOME/.config/waybar/brightness.py down",
+    "on-click": "python3 $HOME/.config/waybar/brightness.py reset"
+  },
+  "custom/bluetooth": {
+    "exec": "python3 $HOME/.config/waybar/modules.py bluetooth",
+    "interval": 3,
+    "return-type": "json",
+    "tooltip-format": "Bluetooth",
+    "on-click": "python3 $HOME/.config/polybar/bluetooth.py"
+  },
+  "pulseaudio": {
+    "scroll-step": 5,
+    "format": "<span foreground='#8aadf4'></span> {volume}%",
+    "format-muted": "<span foreground='#8087a2'> Silencio</span>",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click-right": "pavucontrol"
+  },
+  "custom/microphone": {
+    "exec": "python3 $HOME/.config/waybar/modules.py microphone",
+    "interval": 1,
+    "return-type": "json",
+    "tooltip-format": "Micrófono (clic: silenciar/activar)",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+  },
+  "custom/battery": {
+    "exec": "python3 $HOME/.config/waybar/modules.py battery",
+    "interval": 2,
+    "return-type": "json",
+    "tooltip": false
+  },
+  "custom/updates": {
+    "format": "",
+    "tooltip-format": "Consultar actualizaciones",
+    "on-click": "python3 $HOME/.config/polybar/update.py"
+  },
+  "custom/settings": {
+    "format": "",
+    "tooltip-format": "Configuración",
+    "on-click": "$HOME/.config/waybar/settings.sh"
+  },
+  "custom/lock": {
+    "format": "",
+    "tooltip-format": "Bloquear pantalla",
+    "on-click": "$HOME/.config/waybar/lock.sh"
+  },
+  "custom/power": {
+    "format": "",
+    "tooltip-format": "Energía y sesión",
+    "on-click": "python3 $HOME/.config/polybar/power.py"
+  },
+  "tray": {
+    "icon-size": 18,
+    "spacing": 8
+  }
+}

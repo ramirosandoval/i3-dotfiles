@@ -1,0 +1,143 @@
+# Sway configuration mirroring config/i3/config for Wayland.
+
+set $mod Mod4
+set $TERMINAL alacritty
+
+font pango:JetBrains Mono 10
+
+# Spanish keyboard layout (override in ~/.config/sway/local.conf if needed).
+input type:keyboard {
+    xkb_layout es
+}
+
+# Start desktop notification daemon and NetworkManager tray applet.
+exec sh -c 'command -v dunst >/dev/null && exec dunst'
+exec sh -c 'command -v nm-applet >/dev/null && exec nm-applet --indicator'
+
+# Lock screen before suspend and on loginctl lock-session when swayidle/swaylock are installed.
+exec sh -c 'command -v swayidle >/dev/null && command -v swaylock >/dev/null && exec swayidle -w before-sleep "swaylock -f -c 1e2030" lock "swaylock -f -c 1e2030"'
+
+# Audio and microphone via WirePlumber (PipeWire).
+bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 10%+
+bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%-
+bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+bindsym --locked $mod+plus exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+
+# Laptop backlight keys (no-op on desktops without a backlight device).
+bindsym --locked XF86MonBrightnessUp exec python3 ~/.config/waybar/brightness.py up
+bindsym --locked XF86MonBrightnessDown exec python3 ~/.config/waybar/brightness.py down
+
+# Drag floating windows with Mouse+$mod, resize with right button+$mod.
+floating_modifier $mod normal
+
+# Start a terminal.
+bindsym $mod+Return exec $TERMINAL
+
+# Kill focused window.
+bindsym $mod+Shift+q kill
+
+# Application launcher.
+bindsym $mod+d exec rofi -show drun
+
+# Change focus (Spanish keyboard layout + arrow keys).
+bindsym $mod+j focus left
+bindsym $mod+k focus down
+bindsym $mod+l focus up
+bindsym $mod+ntilde focus right
+
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# Move focused window.
+bindsym $mod+Shift+j move left
+bindsym $mod+Shift+k move down
+bindsym $mod+Shift+l move up
+bindsym $mod+Shift+ntilde move right
+
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# Splits and layouts.
+bindsym $mod+h splith
+bindsym $mod+v splitv
+bindsym $mod+f fullscreen toggle
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+
+# Workspaces 1-10.
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+
+# Reload configuration (both Super+Shift+C and Super+Shift+R for i3 muscle memory).
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r reload
+
+# Exit Sway (logs out of the Wayland session).
+bindsym $mod+Shift+e exec swaynag -t warning -m '¿Salir de Sway? Esto cerrará tu sesión Wayland.' -B 'Sí, salir de Sway' 'swaymsg exit'
+
+# Resize mode.
+mode "resize" {
+    bindsym j resize shrink width 10px
+    bindsym k resize grow height 10px
+    bindsym l resize shrink height 10px
+    bindsym ntilde resize grow width 10px
+
+    bindsym Left resize shrink width 10px
+    bindsym Down resize grow height 10px
+    bindsym Up resize shrink height 10px
+    bindsym Right resize grow width 10px
+
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+r mode "default"
+}
+
+bindsym $mod+r mode "resize"
+
+# Appearance and Waybar.
+include ~/.config/sway/appearance.conf
+
+# System-level Sway hooks (systemd/DBus environment import on Debian).
+include /etc/sway/config.d/*
+
+# Machine-specific startup and output settings stay outside Git.
+include ~/.config/sway/local.conf

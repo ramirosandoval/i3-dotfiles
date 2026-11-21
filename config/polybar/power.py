@@ -5,12 +5,16 @@ import os
 from pathlib import Path
 import subprocess
 
+def logout_command():
+    return ['swaymsg', 'exit'] if os.environ.get('SWAYSOCK') else ['i3-msg', 'exit']
+
+
 ACTIONS = (
     {
         'label': 'Cerrar sesión',
         'prompt': '¿Cerrar sesión?',
         'confirm': 'Sí, cerrar sesión',
-        'command': ['i3-msg', 'exit'],
+        'command': logout_command,
     },
     {
         'label': 'Reiniciar',
@@ -55,8 +59,9 @@ def notify(message):
 
 
 def execute(action):
+    command = action['command']() if callable(action['command']) else action['command']
     result = subprocess.run(
-        action['command'],
+        command,
         capture_output=True,
         text=True,
         timeout=10,

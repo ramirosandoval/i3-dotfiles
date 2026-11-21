@@ -1,6 +1,7 @@
 """Tests for the Polybar power/session menu without touching the real system."""
 import configparser
 import importlib.util
+import os
 from pathlib import Path
 import subprocess
 import unittest
@@ -50,9 +51,19 @@ class PowerMenuTests(unittest.TestCase):
         for index, command in expected:
             with self.subTest(command=command):
                 completed = subprocess.CompletedProcess(command, 0, '', '')
-                with patch.object(module, 'choose', return_value=index), patch.object(module, 'confirm', return_value=True), patch.object(module.subprocess, 'run', return_value=completed) as run:
-                    self.assertTrue(module.main())
+                with patch.dict(os.environ, {}, clear=False):
+                    os.environ.pop('SWAYSOCK', None)
+                    with patch.object(module, 'choose', return_value=index), patch.object(module, 'confirm', return_value=True), patch.object(module.subprocess, 'run', return_value=completed) as run:
+                        self.assertTrue(module.main())
                 self.assertEqual(run.call_args.args[0], command)
+
+    def test_logout_uses_swaymsg_under_sway(self):
+        module = self.load()
+        completed = subprocess.CompletedProcess(['swaymsg', 'exit'], 0, '', '')
+        with patch.dict(os.environ, {'SWAYSOCK': '/run/user/1000/sway-ipc.sock'}):
+            with patch.object(module, 'choose', return_value=0), patch.object(module, 'confirm', return_value=True), patch.object(module.subprocess, 'run', return_value=completed) as run:
+                self.assertTrue(module.main())
+        self.assertEqual(run.call_args.args[0], ['swaymsg', 'exit'])
 
     def test_confirmation_defaults_to_cancel_with_safe_rofi_flags(self):
         module = self.load()

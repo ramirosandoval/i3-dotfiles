@@ -1,14 +1,12 @@
 # i3-dotfiles
 
-Personalización de i3 con Polybar y Rofi: tema oscuro con acentos azules,
-lanzador de aplicaciones, controles de audio, red y Bluetooth, brillo por software,
-batería y Pomodoro.
+Personalización de **i3 (X11) con Polybar** y su equivalente para **Sway (Wayland) con Waybar**, compartiendo Rofi, tema oscuro con acentos azules, lanzador de aplicaciones, controles de audio, red y Bluetooth, brillo, batería, Pomodoro y menú de energía/sesión.
 
 ## Requisitos
 
-- Linux con una sesión **i3 sobre X11**; no funciona como tema de GNOME o Wayland.
-- i3 4.24 y Polybar 3.7.2 son las versiones comprobadas.
-- Polybar con soporte para i3, PulseAudio y red.
+- Linux con una sesión **i3 sobre X11** (Polybar) o **Sway sobre Wayland** (Waybar).
+- Probado en Debian 13 (i3 4.24 / Polybar 3.7.2 y Sway 1.10 / Waybar 0.12).
+- Polybar con soporte para i3, PulseAudio y red (para i3).
 - PipeWire/WirePlumber y NetworkManager.
 - Fuentes JetBrains Mono y FontAwesome.
 - Locale `es_AR.UTF-8` para la fecha en español.
@@ -17,7 +15,7 @@ batería y Pomodoro.
 
 ### 1. Instalar las dependencias
 
-En Debian 13:
+En Debian 13 (para i3 + Polybar):
 
 ```bash
 sudo apt update
@@ -26,6 +24,13 @@ sudo apt install git python3 i3-wm polybar rofi alacritty pavucontrol \
   xss-lock i3lock dex x11-xserver-utils util-linux pipewire-audio \
   fonts-jetbrains-mono fonts-font-awesome locales-all libglib2.0-bin \
   pipewire-bin sound-theme-freedesktop bluez libspa-0.2-bluetooth
+```
+
+Si también vas a usar **Sway + Waybar**, instalá los paquetes de Wayland:
+
+```bash
+sudo apt install sway waybar swaybg swaylock swayidle grim slurp \
+  wl-clipboard dunst brightnessctl xdg-desktop-portal-wlr
 ```
 
 En otras distribuciones, instalá los paquetes equivalentes antes de continuar.
@@ -49,9 +54,11 @@ Editar un archivo enlazado también modifica el archivo del repositorio.
 
 ### 3. Activar
 
-Si ya estás en i3, presioná **Super+Shift+R**. Si no, elegí la sesión i3 al
-iniciar sesión. El instalador no reinicia el escritorio automáticamente.
-`Super` es la tecla Windows en la mayoría de los teclados.
+Si ya estás en i3 o Sway, presioná **Super+Shift+R**. Si no, elegí la sesión
+**i3** o **Sway** al iniciar sesión. El instalador no reinicia el escritorio
+automáticamente. `Super` es la tecla Windows en la mayoría de los teclados.
+Los ajustes propios de cada equipo van en `~/.config/i3/local.conf` (i3) o
+`~/.config/sway/local.conf` (Sway).
 
 ## Actualizar
 
@@ -145,9 +152,16 @@ bloquear la pantalla.
   vincula, se marca como confiable y se conecta. Usa `bluetoothctl` (paquete
   `bluez`); el audio requiere `libspa-0.2-bluetooth`.
 - **Energía y sesión:** botón **** rojo junto al candado. Abre un menú de
-  Rofi con “Cerrar sesión” (`i3-msg exit`), “Reiniciar” (`systemctl reboot`) y
-  “Apagar” (`systemctl poweroff`). Cada opción pide confirmación con “Cancelar”
-  seleccionado por defecto para evitar activaciones accidentales.
+  Rofi con “Cerrar sesión” (`i3-msg exit` en i3 o `swaymsg exit` en Sway),
+  “Reiniciar” (`systemctl reboot`) y “Apagar” (`systemctl poweroff`). Cada
+  opción pide confirmación con “Cancelar” seleccionado por defecto para evitar
+  activaciones accidentales.
+- **Sway + Waybar:** `config/sway/` y `config/waybar/` replican el mismo tema,
+  atajos y módulos que i3 + Polybar. Reutilizan Pomodoro, Bluetooth, micrófono,
+  batería, actualizador y menú de energía; reemplazan `xrandr` por `swaymsg`
+  (`config/waybar/display.py`), brillo por `brightnessctl` (oculto en PCs de
+  escritorio sin backlight), capturas por `grim`/`slurp`/`wl-copy` y bloqueo
+  por `swaylock`/`swayidle`.
 - **Barra compacta:** márgenes de 4 px, escritorios con padding reducido y
   red indicada mediante iconos (verde conectada, gris desconectada). Fecha
   centrada, sin reducir la fuente. Diseño comprobado visualmente en la

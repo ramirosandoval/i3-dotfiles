@@ -1,0 +1,94 @@
+/* Catppuccin Macchiato dark blue theme matching config/polybar/config.ini */
+
+* {
+  border: none;
+  border-radius: 0;
+  font-family: "JetBrains Mono", "FontAwesome", monospace;
+  font-size: 13px;
+  min-height: 0;
+}
+
+window#waybar {
+  background-color: #1e2030;
+  color: #cad3f5;
+}
+
+.modules-left {
+  margin-left: 10px;
+}
+
+.modules-right {
+  margin-right: 10px;
+}
+
+#custom-launcher,
+#custom-display,
+#custom-updates,
+#custom-settings {
+  color: #8aadf4;
+  padding: 0 4px;
+}
+
+#custom-lock {
+  color: #8087a2;
+  padding: 0 4px;
+}
+
+#custom-power {
+  color: #ed8796;
+  padding: 0 4px;
+}
+
+#workspaces button {
+  padding: 0 8px;
+  color: #8087a2;
+  background-color: transparent;
+  border-bottom: 2px solid transparent;
+}
+
+#workspaces button.visible {
+  color: #cad3f5;
+}
+
+#workspaces button.focused {
+  background-color: #363a4f;
+  color: #8aadf4;
+  border-bottom: 2px solid #8aadf4;
+}
+
+#workspaces button.urgent {
+  background-color: #ed8796;
+  color: #1e2030;
+}
+
+#mode {
+  color: #ed8796;
+  padding: 0 6px;
+}
+
+#clock {
+  color: #cad3f5;
+}
+
+#cpu,
+#memory,
+#network,
+#pulseaudio,
+#custom-pomodoro,
+#custom-brightness,
+#custom-bluetooth,
+#custom-microphone,
+#custom-battery,
+#tray {
+  padding: 0 4px;
+}
+
+tooltip {
+  background-color: #1e2030;
+  border: 1px solid #8aadf4;
+  border-radius: 6px;
+}
+
+tooltip label {
+  color: #cad3f5;
+}

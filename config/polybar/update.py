@@ -138,10 +138,12 @@ def install(repo):
     try:
         subprocess.run(['python3', str(repo / 'install.py')], cwd=repo,
                        check=True, capture_output=True, text=True, timeout=120)
-        subprocess.run(['sh', str(repo / 'config/polybar/launch.sh')], cwd=repo,
+        waybar = repo / 'config/waybar/launch.sh'
+        launcher = waybar if (os.environ.get('SWAYSOCK') and waybar.exists()) else repo / 'config/polybar/launch.sh'
+        subprocess.run(['sh', str(launcher)], cwd=repo,
                        check=True, capture_output=True, text=True, timeout=15)
     except (OSError, subprocess.SubprocessError) as error:
-        raise UpdateError('La revisión Git ya avanzó, pero falló la instalación o la recarga de Polybar. Revisá manualmente; no se revierte Git automáticamente. Backups del instalador: ~/.local/state/i3-dotfiles/backup-*') from error
+        raise UpdateError('La revisión Git ya avanzó, pero falló la instalación o la recarga de la barra. Revisá manualmente; no se revierte Git automáticamente. Backups del instalador: ~/.local/state/i3-dotfiles/backup-*') from error
 
 
 def inform(message):

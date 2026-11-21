@@ -35,6 +35,7 @@ with patch.dict(os.environ, {}, clear=True):
 subprocess.run(['python3', str(ROOT / 'config/polybar/brightness.py'), '--self-test'], check=True)
 subprocess.run(['python3', str(ROOT / 'config/polybar/check.py')], check=True)
 subprocess.run(['python3', '-m', 'unittest', 'discover', '-s', str(ROOT / 'config/polybar'), '-p', 'test_*.py'], check=True)
+subprocess.run(['python3', '-m', 'unittest', 'discover', '-s', str(ROOT / 'config/waybar'), '-p', 'test_*.py'], check=True)
 launch = (ROOT / 'config/polybar/launch.sh').read_text()
 network_parser = launch.split("python3 -c '", 1)[1].split("' \"$1\"", 1)[0]
 for kind, inventory, expected in (
@@ -45,8 +46,9 @@ for kind, inventory, expected in (
 ):
     detected = subprocess.check_output(['python3', '-c', network_parser, kind], input=inventory, text=True).strip()
     assert detected == expected, (inventory, detected)
-for script in (ROOT / 'config/polybar').glob('*.sh'):
-    subprocess.run(['sh', '-n', str(script)], check=True)
+for folder in ('config/polybar', 'config/waybar'):
+    for script in (ROOT / folder).glob('*.sh'):
+        subprocess.run(['sh', '-n', str(script)], check=True)
 
 installer = load('installer', ROOT / 'install.py')
 with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as directory:

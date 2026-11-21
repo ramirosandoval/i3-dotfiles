@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Link the shared configuration, backing up existing files first."""
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -30,10 +31,18 @@ def install(home):
                 shutil.move(str(destination), str(previous))
             changes.append((destination, previous))
             destination.symlink_to(source)
-        local = config / 'i3/local.conf'
-        if not local.exists():
-            local.touch()
+        for local_rel in ('i3/local.conf', 'sway/local.conf'):
+            local = config / local_rel
+            if not local.exists():
+                local.parent.mkdir(parents=True, exist_ok=True)
+                local.touch()
         subprocess.run(['i3', '-C', '-c', str(config / 'i3/config')], check=True)
+        if shutil.which('sway'):
+            sway_env = dict(os.environ, WLR_BACKENDS='headless')
+            runtime = sway_env.get('XDG_RUNTIME_DIR')
+            if not runtime or not os.access(runtime, os.W_OK):
+                sway_env['XDG_RUNTIME_DIR'] = str(backup)
+            subprocess.run(['sway', '-C', '-c', str(config / 'sway/config')], env=sway_env, check=True)
     except Exception:
         for destination, previous in reversed(changes):
             destination.unlink(missing_ok=True)
@@ -41,7 +50,11 @@ def install(home):
                 shutil.move(str(previous), str(destination))
         raise
     print(f'Configuration linked. Backup: {backup}')
-    print('Reload with Super+Shift+R inside your i3 session.')
+    print('Reload with Super+Shift+R inside your i3 or Sway session.')
+    if shutil.which('sway'):
+        optional_sway = [cmd for cmd in ('waybar', 'swaylock', 'swayidle', 'grim', 'slurp', 'wl-copy', 'brightnessctl') if not shutil.which(cmd)]
+        if optional_sway:
+            print('Optional Sway/Waybar commands not yet installed: ' + ', '.join(optional_sway))
     return backup
 
 
