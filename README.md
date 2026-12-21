@@ -104,6 +104,9 @@ los archivos nuevos sin reemplazar los ajustes locales.
 | `Super+,` o engranaje | Abrir el menú de configuración |
 | `Super+P` | Iniciar o pausar el Pomodoro (i3) |
 | `Super+B` / `Super+V` | Subir / bajar el brillo 5 % (i3) |
+| `Super+C` / `Super+X` | Subir / bajar el volumen 5 % de la salida que está sonando (i3) |
+| `Super+M` | Elegir el dispositivo de salida de audio (i3) |
+| `Super+N` | Elegir una red (i3) |
 | `Super+Shift+V` | Abrir la próxima ventana debajo (i3) |
 | `Super` + tecla `+` | Silenciar o restaurar el micrófono predeterminado |
 | Rueda sobre volumen | Ajustar el volumen |
