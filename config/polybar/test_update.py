@@ -149,6 +149,24 @@ class GitUpdates(unittest.TestCase):
         with self.assertRaisesRegex(up.UpdateError, 'botón'):
             up.install_preflight(self.repo, report['sha'], self.root / 'home')
 
+    def test_policy_accepts_updates_inside_the_bar_menu(self):
+        menu = '[bar/main]\nmodules-right = settings\n[module/settings]\nclick-left = ~/.config/polybar/settings.sh\n'
+        report = self.policy_tree(menu)
+        with self.assertRaisesRegex(up.UpdateError, 'botón'):
+            up.install_preflight(self.repo, report['sha'], self.root / 'home')
+        script = self.seed / 'config/polybar/settings.sh'
+        for content, accepted in (('exit 0\n', False), ('exec python3 "$bar/update.py"\n', True)):
+            script.write_text(content)
+            git(self.seed, 'add', '.')
+            git(self.seed, 'commit', '-m', 'menu')
+            git(self.seed, 'push', 'origin', 'main')
+            report = self.check()
+            if accepted:
+                up.install_preflight(self.repo, report['sha'], self.root / 'home')
+            else:
+                with self.assertRaisesRegex(up.UpdateError, 'botón'):
+                    up.install_preflight(self.repo, report['sha'], self.root / 'home')
+
     def test_policy_allows_identical_files_with_retained_button(self):
         report = self.policy_tree()
         home = self.root / 'home'

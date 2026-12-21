@@ -62,7 +62,7 @@ Los ajustes propios de cada equipo van en `~/.config/i3/local.conf` (i3) o
 
 ## Actualizar
 
-El botón **** junto al engranaje consulta `origin/main` únicamente al hacer
+La opción “Buscar actualizaciones” del engranaje consulta `origin/main` únicamente al hacer
 clic. No hay sondeo en segundo plano. Si hay commits nuevos, muestra la
 cantidad y revisión, y pide confirmación antes de ejecutar el instalador.
 Solo acepta el origin HTTPS exacto de este repositorio y una rama `main`
@@ -70,7 +70,7 @@ limpia, incluidos archivos sin seguimiento. Rechaza divergencias y commits
 locales: nunca hace reset, rebase ni descarta trabajo.
 
 La instalación automática es conservadora: se bloquea si reemplazaría
-archivos locales diferentes o si la revisión entrante elimina el botón.
+archivos locales diferentes o si la revisión entrante elimina esa opción.
 Primero hay que integrar esas personalizaciones manualmente. En una
 instalación enlazada al repositorio puede avanzar sin esa divergencia.
 Tras aplicar la revisión confirmada y el instalador con respaldos, recarga
@@ -106,24 +106,21 @@ los archivos nuevos sin reemplazar los ajustes locales.
 | Rueda sobre volumen | Ajustar el volumen |
 | Clic sobre volumen | Silenciar o restaurar la salida de audio |
 | Clic derecho sobre volumen | Abrir Pavucontrol |
-| Clic sobre  | Consultar actualizaciones del repositorio y confirmar su instalación segura |
-| Clic sobre  | Abrir el menú de energía y sesión (cerrar sesión, reiniciar o apagar con confirmación) |
-| Clic sobre Ethernet o Wi-Fi | Abrir el selector de conexiones |
-| Clic sobre Bluetooth | Buscar y vincular dispositivos, conectar, desconectar u olvidarlos, y encender o apagar el adaptador |
-| Engranaje → “Resolución de pantalla” | Elegir una resolución disponible; confirmar en 15 segundos o volver a la anterior |
-| Rueda sobre el sol | Ajustar la atenuación entre 20 % y 100 %, en pasos de 5 % |
-| Clic sobre el sol | Restaurar el 100 % |
-| Clic izquierdo sobre Pomodoro | Iniciar, pausar o continuar |
-| Clic derecho sobre Pomodoro | Elegir tarea de 25 min, descanso de 5/15 min o reiniciar el ciclo |
+| Clic sobre la hora | Mostrar u ocultar la fecha |
+| Clic derecho sobre el engranaje | Mostrar u ocultar los iconos de aplicaciones |
+| Clic izquierdo sobre Pomodoro (en curso) | Pausar |
+| Clic derecho sobre Pomodoro (en curso) | Elegir tarea de 25 min, descanso de 5/15 min o reiniciar el ciclo |
 
-El menú permite configurar audio y micrófono, conexiones, resolución, fondo de pantalla,
-separación de ventanas y capturas, además de editar o recargar la barra y
-bloquear la pantalla.
+El menú del engranaje reúne Pomodoro, red, Bluetooth, brillo, audio y
+micrófono, iconos de aplicaciones, capturas, resolución, fondo de pantalla,
+separación de ventanas, actualizaciones, bloqueo y energía, además de editar o
+recargar la barra.
 
-- **Micrófono:** icono verde cuando está habilitado, tachado rojo cuando está
-  silenciado y gris con `?` si no hay una entrada real disponible. Se actualiza
-  al cambiar el silencio desde el teclado u otra aplicación.
-- **Brillo:** el icono del sol controla atenuación por software, no la
+- **Micrófono:** aparece en la barra, tachado en rojo, solo cuando está
+  silenciado. Se actualiza al cambiar el silencio desde el teclado u otra
+  aplicación.
+- **Brillo:** la opción del menú ajusta entre 20 % y 100 %, en pasos
+  de 5 %, o vuelve al 100 %. Controla atenuación por software, no la
   retroiluminación física. No reduce el consumo de la pantalla y se restablece
   al reiniciar X11.
 - **Batería:** muestra icono y porcentaje; indica carga o alimentación externa
@@ -131,7 +128,8 @@ bloquear la pantalla.
 - **Pomodoro:** concentración de 25 minutos, descansos de 5 minutos y uno de
   15 cada cuatro sesiones. El menú de clic derecho permite elegir la etapa
   manualmente; se prepara pausada con la duración completa, sin contar una
-  sesión terminada. Clic izquierdo para empezar. Cancelar el menú no cambia
+  sesión terminada. En Polybar se ve solo mientras corre; se inicia o continúa
+  desde el engranaje, “Iniciar o pausar Pomodoro”. Cancelar el menú no cambia
   el temporizador. “Reiniciar ciclo” vuelve a 25:00 y borra el contador.
   Notifica al terminar y deja pausada la siguiente etapa. Al completar una
   tarea o un descanso reproduce una sola vez un sonido breve (`complete.oga`) con `pw-play`
@@ -145,12 +143,11 @@ bloquear la pantalla.
   por XRandR y marca la actual; con varias pantallas activas permite elegir
   cuál modificar. Cancelar no cambia nada. Si no se confirma en 15 segundos,
   restaura la resolución y frecuencia anteriores. No activa salidas apagadas.
-- **Bluetooth:** icono gris con el adaptador apagado, azul encendido y verde
-  con el nombre del dispositivo conectado. “Buscar y vincular” escanea 10
+- **Bluetooth:** se abre desde el engranaje. “Buscar y vincular” escanea 10
   segundos; el dispositivo debe estar en modo vinculación. Al elegirlo se
   vincula, se marca como confiable y se conecta. Usa `bluetoothctl` (paquete
   `bluez`); el audio requiere `libspa-0.2-bluetooth`.
-- **Energía y sesión:** botón **** gris junto al engranaje. Abre un menú de
+- **Energía y sesión:** “Cerrar sesión, reiniciar o apagar”, en el engranaje. Abre un menú de
   Rofi con “Cerrar sesión” (`i3-msg exit` en i3 o `swaymsg exit` en Sway),
   “Reiniciar” (`systemctl reboot`) y “Apagar” (`systemctl poweroff`). Cada
   opción pide confirmación con “Cancelar” seleccionado por defecto para evitar
@@ -161,38 +158,33 @@ bloquear la pantalla.
   (`config/waybar/display.py`), brillo por `brightnessctl` (oculto en PCs de
   escritorio sin backlight), capturas por `grim`/`slurp`/`wl-copy` y bloqueo
   por `swaylock`/`swayidle`.
-- **Barra minimalista (Polybar):** 30 px de alto, módulos separados por 8 px
-  e iconos neutros; el color queda para el escritorio activo y los estados. Red
-  indicada mediante iconos (clara conectada, gris desconectada). El lanzador se
-  abre con `Super+D`; la resolución y el bloqueo están en el menú de
-  configuración.
+- **Barra minimalista (Polybar):** escritorios a la izquierda, hora al centro y
+  CPU, RAM, volumen y engranaje a la derecha. `VOL` indica parlantes o
+  auriculares y `TV`, salida HDMI. Batería, micrófono silenciado y Pomodoro
+  aparecen solo cuando corresponde.
 - **Teclado:** algunos atajos usan `ñ` y suponen una distribución española.
   Los atajos con flechas también están disponibles.
 
 ## Ajustes opcionales por equipo
 
-La configuración detecta las interfaces Ethernet/Wi-Fi y la pantalla activa.
-Para el brillo, prefiere la pantalla primaria. La selección de red se hace
-al iniciar la barra; recargala si cambiás de interfaz.
+La configuración detecta la pantalla activa. Para el brillo, prefiere la
+pantalla primaria.
 
 Para agregar comandos de inicio propios del equipo, editá
 `~/.config/i3/local.conf`. El instalador conserva este archivo y no lo sube
 al repositorio. Podés usarlo para programas de inicio, ajustes de pantalla
 o un agente de autenticación de privilegios.
 
-Para fijar las interfaces o la pantalla, creá `~/.config/polybar/local.env`
-con las variables que necesites:
+Para fijar la pantalla, creá `~/.config/polybar/local.env`
+con esta variable:
 
 ```sh
-ETHERNET_INTERFACE=nombre_de_interfaz_ethernet
-WIFI_INTERFACE=nombre_de_interfaz_wifi
 BRIGHTNESS_OUTPUT=nombre_de_salida_de_pantalla
 ```
 
-Reemplazá los valores por los nombres que muestran estos comandos:
+Reemplazá el valor por el nombre que muestra este comando:
 
 ```bash
-nmcli device
 xrandr --listmonitors
 ```
 

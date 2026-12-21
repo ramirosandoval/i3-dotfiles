@@ -10,8 +10,7 @@ import json
 import subprocess
 import sys
 
-FOREGROUND, MUTED_COLOR = '#cad3f5', '#8087a2'
-TV_ICON, SPEAKER_ICON, MUTE_ICON = '', '', ''
+MUTED_COLOR = '#8087a2'
 STEP = '5%'
 
 
@@ -37,13 +36,14 @@ def active_sink(dump):
 
 
 def label(name, volume):
+    output = 'TV' if 'hdmi' in (name or '') else 'VOL'
     if not volume.startswith('Volume: '):
-        return f'%{{F{MUTED_COLOR}}}{SPEAKER_ICON} ?%{{F-}}'
-    icon = TV_ICON if 'hdmi' in (name or '') else SPEAKER_ICON
-    if '[MUTED]' in volume:
-        return f'%{{F{MUTED_COLOR}}}{MUTE_ICON} Silencio%{{F-}}'
-    percent = round(float(volume.split()[1]) * 100)
-    return f'%{{F{FOREGROUND}}}{icon}%{{F-}} {percent}%'
+        level = '?'
+    elif '[MUTED]' in volume:
+        level = 'silencio'
+    else:
+        level = f'{round(float(volume.split()[1]) * 100)}%'
+    return f'%{{F{MUTED_COLOR}}}{output}%{{F-}} {level}'
 
 
 def command(action, sink_id):

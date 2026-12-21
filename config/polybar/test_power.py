@@ -18,14 +18,12 @@ class PowerMenuTests(unittest.TestCase):
         spec.loader.exec_module(module)
         return module
 
-    def test_polybar_config_wires_power_module(self):
+    def test_bar_menu_opens_power_menu(self):
         parser = configparser.ConfigParser(interpolation=None, strict=True)
         parser.read(CONFIG, encoding='utf-8')
-        modules_right = parser.get('bar/main', 'modules-right').split()
-        self.assertIn('power', modules_right)
-        self.assertEqual(parser.get('module/power', 'type'), 'custom/text')
-        self.assertEqual(parser.get('module/power', 'format'), '\uf011')
-        self.assertEqual(parser.get('module/power', 'click-left'), 'python3 ~/.config/polybar/power.py')
+        self.assertIn('settings', parser.get('bar/main', 'modules-right').split())
+        self.assertEqual(parser.get('module/settings', 'click-left'), '~/.config/polybar/settings.sh')
+        self.assertIn('exec python3 "$bar/power.py"', CONFIG.with_name('settings.sh').read_text())
 
     def test_cancel_main_menu_runs_nothing(self):
         module = self.load()

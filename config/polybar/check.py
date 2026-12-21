@@ -19,11 +19,19 @@ else
 fi
 ''')
     stub.chmod(0o700)
-    for command in ('rofi', 'pavucontrol', 'nm-connection-editor', 'nautilus', 'flameshot', 'i3-msg', 'loginctl', 'xdg-open', 'python3'):
+    for command in ('rofi', 'pavucontrol', 'nm-connection-editor', 'nautilus', 'flameshot', 'i3-msg', 'loginctl', 'xdg-open', 'python3', 'polybar-msg', 'x-terminal-emulator'):
         (root / command).symlink_to(stub)
     cases = {
         'Audio y micrófono': 'pavucontrol',
-        'Conexiones de red': 'nm-connection-editor',
+        'Editar conexiones de red': 'nm-connection-editor',
+        'Conectarse a una red': 'x-terminal-emulator -e nmtui connect',
+        'Iniciar o pausar Pomodoro': f'python3 {Path.home()}/.config/polybar/pomodoro.py toggle',
+        'Elegir etapa del Pomodoro': f'python3 {Path.home()}/.config/polybar/pomodoro.py menu',
+        'Bluetooth': f'python3 {Path.home()}/.config/polybar/bluetooth.py',
+        'Brillo': f'python3 {Path.home()}/.config/polybar/brightness.py',
+        'Mostrar u ocultar iconos de aplicaciones': 'polybar-msg action tray module_toggle',
+        'Buscar actualizaciones': f'python3 {Path.home()}/.config/polybar/update.py',
+        'Cerrar sesión, reiniciar o apagar': f'python3 {Path.home()}/.config/polybar/power.py',
         'Resolución de pantalla': f'python3 {Path.home()}/.config/polybar/display.py',
         'Explorar archivos': 'nautilus --new-window',
         'Captura de pantalla': 'flameshot gui',
@@ -40,4 +48,4 @@ fi
         env = dict(os.environ, PATH=f'{root}:{os.environ["PATH"]}', CHOICE=choice, RESULT=str(result))
         subprocess.run(['sh', str(script)], env=env, check=True)
         assert (result.read_text() if result.exists() else '') == expected, choice
-print('PASS: 9 menu routes, cancellation and unknown selection')
+print('PASS: 17 menu routes, cancellation and unknown selection')

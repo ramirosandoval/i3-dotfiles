@@ -93,6 +93,8 @@ def install_preflight(repo, sha, home):
         parser.read_string(git(repo, 'show', sha + ':config/polybar/config.ini'))
         modules = ' '.join(parser.get('bar/main', 'modules-' + side, fallback='') for side in ('left', 'center', 'right')).split()
         retained = ('updates' in modules and parser.get('module/updates', 'click-left', fallback='') == 'python3 ~/.config/polybar/update.py')
+        if not retained and 'settings' in modules and parser.get('module/settings', 'click-left', fallback='') == '~/.config/polybar/settings.sh':
+            retained = 'exec python3 "$bar/update.py"' in git(repo, 'show', sha + ':config/polybar/settings.sh')
     except (subprocess.SubprocessError, configparser.Error):
         retained = False
     if not retained:
