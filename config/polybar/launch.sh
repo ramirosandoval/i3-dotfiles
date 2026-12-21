@@ -22,3 +22,4 @@ if [ -f "$runtime/main.pid" ]; then
 fi
 polybar --reload --config="$HOME/.config/polybar/config.ini" main >"$runtime/main.log" 2>&1 9>&- &
 echo "$!" >"$runtime/main.pid"
+python3 "$HOME/.config/polybar/tray_keeper.py" >"$runtime/tray-keeper.log" 2>&1 9>&- &

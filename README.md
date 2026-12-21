@@ -165,6 +165,9 @@ recargar la barra.
   CPU, RAM, volumen y engranaje a la derecha. `VOL` indica parlantes o
   auriculares y `TV`, salida HDMI. Batería, micrófono silenciado y Pomodoro
   aparecen solo cuando corresponde.
+- **Iconos de aplicaciones:** al recargar la barra, algunas aplicaciones (como
+  Chrome) dejan su icono suelto en la esquina de la pantalla.
+  `tray_keeper.py` lo detecta y lo devuelve a la barra en unos segundos.
 - **Teclado:** algunos atajos usan `ñ` y suponen una distribución española.
   Los atajos con flechas también están disponibles.
 
