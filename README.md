@@ -21,7 +21,7 @@ En Debian 13 (para i3 + Polybar):
 sudo apt update
 sudo apt install git python3 i3-wm polybar rofi alacritty pavucontrol \
   feh flameshot zenity nautilus network-manager network-manager-gnome \
-  xss-lock i3lock dex x11-xserver-utils util-linux pipewire-audio \
+  xss-lock i3lock dex xclip x11-xserver-utils util-linux pipewire-audio \
   fonts-jetbrains-mono fonts-font-awesome locales-all libglib2.0-bin \
   pipewire-bin sound-theme-freedesktop bluez libspa-0.2-bluetooth
 ```
@@ -112,6 +112,8 @@ los archivos nuevos sin reemplazar los ajustes locales.
 | Rueda sobre volumen | Ajustar el volumen |
 | Clic sobre volumen | Silenciar o restaurar la salida de audio |
 | Clic derecho sobre volumen | Abrir Pavucontrol |
+| Clic sobre el usuario o una IP | Copiarlo al portapapeles |
+| Clic derecho sobre el usuario o las IP | Ocultarlos o volver a mostrarlos |
 | Clic sobre la hora | Mostrar u ocultar la fecha |
 | Clic derecho sobre el engranaje | Mostrar u ocultar los iconos de aplicaciones |
 | Clic izquierdo sobre Pomodoro (en curso) | Pausar |
@@ -169,6 +171,10 @@ recargar la barra.
   llama según la salida que suena: `TV` (HDMI), `AUR` (auriculares), `BT`
   (Bluetooth) o `VOL` (parlantes y otras). Batería, micrófono silenciado y Pomodoro
   aparecen solo cuando corresponde.
+- **Usuario e IP:** muestra tu usuario, la IP de la red local y la de la VPN si
+  está conectada. Se reemplazan por `•••` mientras alguna aplicación usa el
+  micrófono o graba. X11 no avisa cuando se comparte pantalla: si compartís sin
+  micrófono, ocultalos con clic derecho.
 - **Iconos de aplicaciones:** al recargar la barra, algunas aplicaciones (como
   Chrome) dejan su icono suelto en la esquina de la pantalla.
   `tray_keeper.py` lo detecta y lo devuelve a la barra en unos segundos.
