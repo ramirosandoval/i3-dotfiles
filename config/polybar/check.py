@@ -48,4 +48,8 @@ fi
         env = dict(os.environ, PATH=f'{root}:{os.environ["PATH"]}', CHOICE=choice, RESULT=str(result))
         subprocess.run(['sh', str(script)], env=env, check=True)
         assert (result.read_text() if result.exists() else '') == expected, choice
+    for action in ('up', 'down'):
+        result.unlink(missing_ok=True)
+        subprocess.run(['sh', str(script), 'brightness', action], env=env, check=True)
+        assert result.read_text() == f'python3 {Path.home()}/.config/polybar/brightness.py {action}'
 print('PASS: 17 menu routes, cancellation and unknown selection')

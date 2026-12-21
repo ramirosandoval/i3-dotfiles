@@ -5,6 +5,9 @@ if [ -f "$bar/local.env" ]; then
     . "$bar/local.env"
 fi
 export BRIGHTNESS_OUTPUT="${BRIGHTNESS_OUTPUT:-}"
+if [ "${1:-}" = brightness ]; then
+    exec python3 "$bar/brightness.py" "$2"
+fi
 
 brightness_menu() {
     row=0

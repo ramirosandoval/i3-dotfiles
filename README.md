@@ -102,6 +102,9 @@ los archivos nuevos sin reemplazar los ajustes locales.
 | `Super+Enter` | Abrir Alacritty |
 | `Super+D` | Abrir el lanzador de aplicaciones |
 | `Super+,` o engranaje | Abrir el menú de configuración |
+| `Super+P` | Iniciar o pausar el Pomodoro (i3) |
+| `Super+B` / `Super+V` | Subir / bajar el brillo 5 % (i3) |
+| `Super+Shift+V` | Abrir la próxima ventana debajo (i3) |
 | `Super` + tecla `+` | Silenciar o restaurar el micrófono predeterminado |
 | Rueda sobre volumen | Ajustar el volumen |
 | Clic sobre volumen | Silenciar o restaurar la salida de audio |
