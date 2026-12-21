@@ -35,8 +35,29 @@ def active_sink(dump):
     return chosen[0], chosen[1]
 
 
-def label(name, volume):
-    output = 'TV' if 'hdmi' in (name or '') else 'VOL'
+def port_type(info):
+    pairs = info[1:] if isinstance(info, list) else []
+    return dict(zip(pairs[::2], pairs[1::2])).get('port.type', '')
+
+
+def output_name(dump, sink_id):
+    """Name the output by how it is connected, whatever its profile is called."""
+    objects = {obj.get('id'): obj.get('info') or {} for obj in dump}
+    props = (objects.get(sink_id) or {}).get('props') or {}
+    if props.get('device.api') == 'bluez5':
+        return 'BT'
+    device = objects.get(props.get('device.id')) or {}
+    routes = (device.get('params') or {}).get('Route') or []
+    ports = {port_type(route.get('info')) for route in routes
+             if route.get('direction') == 'Output' and route.get('device') == props.get('card.profile.device')}
+    if 'hdmi' in ports or any('hdmi' in str(props.get(key, '')).lower() for key in ('alsa.id', 'node.name')):
+        return 'TV'
+    if ports & {'headphones', 'headset'}:
+        return 'AUR'
+    return 'VOL'
+
+
+def label(output, volume):
     if not volume.startswith('Volume: '):
         level = '?'
     elif '[MUTED]' in volume:
@@ -62,9 +83,10 @@ def run(args):
 def main():
     action = sys.argv[1] if len(sys.argv) > 1 else 'status'
     try:
-        sink = active_sink(json.loads(run(['pw-dump'])))
+        dump = json.loads(run(['pw-dump']))
+        sink = active_sink(dump)
     except (OSError, ValueError, subprocess.SubprocessError):
-        sink = None
+        dump, sink = [], None
     if action != 'status':
         if sink is not None:
             subprocess.run(command(action, sink[0]), stderr=subprocess.DEVNULL, timeout=2, check=False)
@@ -75,7 +97,7 @@ def main():
             volume = run(['wpctl', 'get-volume', str(sink[0])])
         except (OSError, subprocess.SubprocessError):
             pass
-    print(label(sink[1] if sink else None, volume))
+    print(label(output_name(dump, sink[0]) if sink else 'VOL', volume))
 
 
 if __name__ == '__main__':

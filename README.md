@@ -165,8 +165,9 @@ recargar la barra.
   escritorio sin backlight), capturas por `grim`/`slurp`/`wl-copy` y bloqueo
   por `swaylock`/`swayidle`.
 - **Barra minimalista (Polybar):** escritorios a la izquierda, hora al centro y
-  CPU, RAM, volumen y engranaje a la derecha. `VOL` indica parlantes o
-  auriculares y `TV`, salida HDMI. Batería, micrófono silenciado y Pomodoro
+  CPU, RAM, volumen y engranaje a la derecha. El volumen se
+  llama según la salida que suena: `TV` (HDMI), `AUR` (auriculares), `BT`
+  (Bluetooth) o `VOL` (parlantes y otras). Batería, micrófono silenciado y Pomodoro
   aparecen solo cuando corresponde.
 - **Iconos de aplicaciones:** al recargar la barra, algunas aplicaciones (como
   Chrome) dejan su icono suelto en la esquina de la pantalla.
