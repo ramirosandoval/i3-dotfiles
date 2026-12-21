@@ -14,7 +14,10 @@ if [ -f "$runtime/main.pid" ]; then
     pid=$(cat "$runtime/main.pid")
     if [ -r "/proc/$pid/comm" ] && [ "$(cat "/proc/$pid/comm")" = polybar ]; then
         kill "$pid" 2>/dev/null || true
-        timeout 3 tail --pid="$pid" -f /dev/null || true
+        if ! timeout 3 tail --pid="$pid" -f /dev/null; then
+            kill -KILL "$pid" 2>/dev/null || true
+            timeout 3 tail --pid="$pid" -f /dev/null || true
+        fi
     fi
 fi
 polybar --reload --config="$HOME/.config/polybar/config.ini" main >"$runtime/main.log" 2>&1 9>&- &
