@@ -1,9 +1,10 @@
 #!/bin/sh
 set -eu
-choice=$(printf '%s\n' 'Audio y micrófono' 'Conexiones de red' 'Explorar archivos' 'Elegir fondo de pantalla' 'Captura de pantalla' 'Ventanas sin separación' 'Ventanas con separación' 'Editar configuración de Polybar' 'Recargar barra' 'Bloquear pantalla' | rofi -dmenu -i -no-custom -p 'Configuración') || exit 0
+choice=$(printf '%s\n' 'Audio y micrófono' 'Conexiones de red' 'Resolución de pantalla' 'Explorar archivos' 'Elegir fondo de pantalla' 'Captura de pantalla' 'Ventanas sin separación' 'Ventanas con separación' 'Editar configuración de Polybar' 'Recargar barra' 'Bloquear pantalla' | rofi -dmenu -i -no-custom -p 'Configuración') || exit 0
 case "$choice" in
     'Audio y micrófono') exec pavucontrol ;;
     'Conexiones de red') exec nm-connection-editor ;;
+    'Resolución de pantalla') exec python3 "$HOME/.config/polybar/display.py" ;;
     'Explorar archivos') exec nautilus --new-window ;;
     'Elegir fondo de pantalla')
         image=$(zenity --file-selection --title='Elegir fondo de pantalla' --file-filter='Imágenes | *.png *.jpg *.jpeg *.webp') || exit 0

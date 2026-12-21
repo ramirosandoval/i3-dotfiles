@@ -19,11 +19,12 @@ else
 fi
 ''')
     stub.chmod(0o700)
-    for command in ('rofi', 'pavucontrol', 'nm-connection-editor', 'nautilus', 'flameshot', 'i3-msg', 'loginctl', 'xdg-open'):
+    for command in ('rofi', 'pavucontrol', 'nm-connection-editor', 'nautilus', 'flameshot', 'i3-msg', 'loginctl', 'xdg-open', 'python3'):
         (root / command).symlink_to(stub)
     cases = {
         'Audio y micrófono': 'pavucontrol',
         'Conexiones de red': 'nm-connection-editor',
+        'Resolución de pantalla': f'python3 {Path.home()}/.config/polybar/display.py',
         'Explorar archivos': 'nautilus --new-window',
         'Captura de pantalla': 'flameshot gui',
         'Ventanas sin separación': 'i3-msg gaps inner current set 0; gaps outer current set 0',
@@ -39,4 +40,4 @@ fi
         env = dict(os.environ, PATH=f'{root}:{os.environ["PATH"]}', CHOICE=choice, RESULT=str(result))
         subprocess.run(['sh', str(script)], env=env, check=True)
         assert (result.read_text() if result.exists() else '') == expected, choice
-print('PASS: 8 menu routes, cancellation and unknown selection')
+print('PASS: 9 menu routes, cancellation and unknown selection')

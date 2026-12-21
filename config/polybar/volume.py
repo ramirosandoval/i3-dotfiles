@@ -10,7 +10,7 @@ import json
 import subprocess
 import sys
 
-ACCENT, MUTED_COLOR = '#8aadf4', '#8087a2'
+FOREGROUND, MUTED_COLOR = '#cad3f5', '#8087a2'
 TV_ICON, SPEAKER_ICON, MUTE_ICON = '', '', ''
 STEP = '5%'
 
@@ -43,7 +43,7 @@ def label(name, volume):
     if '[MUTED]' in volume:
         return f'%{{F{MUTED_COLOR}}}{MUTE_ICON} Silencio%{{F-}}'
     percent = round(float(volume.split()[1]) * 100)
-    return f'%{{F{ACCENT}}}{icon}%{{F-}} {percent}%'
+    return f'%{{F{FOREGROUND}}}{icon}%{{F-}} {percent}%'
 
 
 def command(action, sink_id):

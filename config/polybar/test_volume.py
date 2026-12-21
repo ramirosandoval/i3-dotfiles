@@ -31,8 +31,8 @@ class ActiveSinkTest(unittest.TestCase):
 
 class LabelTest(unittest.TestCase):
     def test_volume_and_device_icon(self):
-        self.assertEqual(label(HDMI, 'Volume: 0.45\n'), '%{F#8aadf4}%{F-} 45%')
-        self.assertEqual(label(ANALOG, 'Volume: 0.80\n'), '%{F#8aadf4}%{F-} 80%')
+        self.assertEqual(label(HDMI, 'Volume: 0.45\n'), '%{F#cad3f5}%{F-} 45%')
+        self.assertEqual(label(ANALOG, 'Volume: 0.80\n'), '%{F#cad3f5}%{F-} 80%')
 
     def test_muted_and_unknown(self):
         self.assertEqual(label(HDMI, 'Volume: 0.45 [MUTED]\n'), '%{F#8087a2} Silencio%{F-}')

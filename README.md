@@ -101,7 +101,6 @@ los archivos nuevos sin reemplazar los ajustes locales.
 | --- | --- |
 | `Super+Enter` | Abrir Alacritty |
 | `Super+D` | Abrir el lanzador de aplicaciones |
-| Clic derecho en el lanzador | Seleccionar una ventana |
 | `Super+,` o engranaje | Abrir el menú de configuración |
 | `Super` + tecla `+` | Silenciar o restaurar el micrófono predeterminado |
 | Rueda sobre volumen | Ajustar el volumen |
@@ -111,20 +110,20 @@ los archivos nuevos sin reemplazar los ajustes locales.
 | Clic sobre  | Abrir el menú de energía y sesión (cerrar sesión, reiniciar o apagar con confirmación) |
 | Clic sobre Ethernet o Wi-Fi | Abrir el selector de conexiones |
 | Clic sobre Bluetooth | Buscar y vincular dispositivos, conectar, desconectar u olvidarlos, y encender o apagar el adaptador |
-| Clic sobre la pantalla | Elegir una resolución disponible; confirmar en 15 segundos o volver a la anterior |
+| Engranaje → “Resolución de pantalla” | Elegir una resolución disponible; confirmar en 15 segundos o volver a la anterior |
 | Rueda sobre el sol | Ajustar la atenuación entre 20 % y 100 %, en pasos de 5 % |
 | Clic sobre el sol | Restaurar el 100 % |
 | Clic izquierdo sobre Pomodoro | Iniciar, pausar o continuar |
 | Clic derecho sobre Pomodoro | Elegir tarea de 25 min, descanso de 5/15 min o reiniciar el ciclo |
 
-El menú permite configurar audio y micrófono, conexiones, fondo de pantalla,
+El menú permite configurar audio y micrófono, conexiones, resolución, fondo de pantalla,
 separación de ventanas y capturas, además de editar o recargar la barra y
 bloquear la pantalla.
 
 - **Micrófono:** icono verde cuando está habilitado, tachado rojo cuando está
   silenciado y gris con `?` si no hay una entrada real disponible. Se actualiza
   al cambiar el silencio desde el teclado u otra aplicación.
-- **Brillo:** el indicador `% SW` controla atenuación por software, no la
+- **Brillo:** el icono del sol controla atenuación por software, no la
   retroiluminación física. No reduce el consumo de la pantalla y se restablece
   al reiniciar X11.
 - **Batería:** muestra icono y porcentaje; indica carga o alimentación externa
@@ -142,7 +141,7 @@ bloquear la pantalla.
   al recargar la barra. Las notificaciones requieren un servicio de
   notificaciones activo en la sesión; el sonido requiere PipeWire y los
   paquetes `pipewire-bin` y `sound-theme-freedesktop`.
-- **Pantalla:** botón con icono sin texto. Lista las resoluciones anunciadas
+- **Pantalla:** opción del menú de configuración. Lista las resoluciones anunciadas
   por XRandR y marca la actual; con varias pantallas activas permite elegir
   cuál modificar. Cancelar no cambia nada. Si no se confirma en 15 segundos,
   restaura la resolución y frecuencia anteriores. No activa salidas apagadas.
@@ -151,7 +150,7 @@ bloquear la pantalla.
   segundos; el dispositivo debe estar en modo vinculación. Al elegirlo se
   vincula, se marca como confiable y se conecta. Usa `bluetoothctl` (paquete
   `bluez`); el audio requiere `libspa-0.2-bluetooth`.
-- **Energía y sesión:** botón **** rojo junto al candado. Abre un menú de
+- **Energía y sesión:** botón **** gris junto al engranaje. Abre un menú de
   Rofi con “Cerrar sesión” (`i3-msg exit` en i3 o `swaymsg exit` en Sway),
   “Reiniciar” (`systemctl reboot`) y “Apagar” (`systemctl poweroff`). Cada
   opción pide confirmación con “Cancelar” seleccionado por defecto para evitar
@@ -162,11 +161,11 @@ bloquear la pantalla.
   (`config/waybar/display.py`), brillo por `brightnessctl` (oculto en PCs de
   escritorio sin backlight), capturas por `grim`/`slurp`/`wl-copy` y bloqueo
   por `swaylock`/`swayidle`.
-- **Barra compacta:** márgenes de 4 px, escritorios con padding reducido y
-  red indicada mediante iconos (verde conectada, gris desconectada). Fecha
-  centrada, sin reducir la fuente. Diseño comprobado visualmente en la
-  configuración local a 1280×720, 1368×768, 1600×900 y 1920×1080; la cantidad
-  de escritorios e iconos de bandeja puede variar entre equipos.
+- **Barra minimalista (Polybar):** 30 px de alto, módulos separados por 8 px
+  e iconos neutros; el color queda para el escritorio activo y los estados. Red
+  indicada mediante iconos (clara conectada, gris desconectada). El lanzador se
+  abre con `Super+D`; la resolución y el bloqueo están en el menú de
+  configuración.
 - **Teclado:** algunos atajos usan `ñ` y suponen una distribución española.
   Los atajos con flechas también están disponibles.
 
